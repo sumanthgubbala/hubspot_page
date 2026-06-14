@@ -1,0 +1,67 @@
+
+---
+import Graph1 from  "../body/Graphs/Graph1.astro"
+---
+
+<script>
+  import gsap from "gsap";
+  import SplitText from "gsap/SplitText";
+  import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
+
+  console.log("gsap", gsap.version);
+  gsap.registerPlugin(SplitText);
+
+  let split = new SplitText("#into_text", { type: "words,chars" });
+  gsap.from(split.chars, {
+    duration: 1,
+    opacity: 0,
+    y: 50,
+    stagger: 0.05,
+    ease: "power2.out",
+  });
+
+  gsap.registerPlugin(ScrambleTextPlugin);
+
+  gsap.to("#para", {
+    duration: 3,
+    scrambleText: {
+      text: "We engineer the RevOps infrastructure that connects your GTM teams, closes pipeline leaks, and makes every deal — from first touch to closed-won — fully traceable inside HubSpot.",
+      chars: "abcdefghi", // or "lowerCase", "0123456789", or custom like "!@#$%"
+      revealDelay: 0.5,
+      speed: 0.4,
+    },
+  });
+
+
+
+</script>
+
+
+
+
+<div class="w-full flex items-start py-15 justify-center h-screen">
+  <div class="w-1/2 px-10 flex flex-col gap-7 py-10 ">
+    <div class="border border-transparent bg-transparent  rounded-full flex items-center w-max px-3 py-1 gap-1">
+      <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse shrink-0"></span>
+      <p class="text-gray-500 uppercase text-xs">HubSpot Diamond Solutions Partner</p>
+    </div>
+    <p id="into_text" class="font-extrabold text-6xl">
+      Most teams use 30% of HubSpot. <span class="text-blue-400"> We unlock the rest.</span> 
+    </p>
+    <p id="para" class="text-gray-400 font-normal text-lg inline-block">
+      <!-- We engineer the RevOps infrastructure that connects your GTM teams, closes pipeline leaks, and makes every deal — from first touch to closed-won — fully traceable inside HubSpot. -->
+    </p>
+    <div class="flex gap-5">
+      <button class="border px-5 py-2 rounded-full">Get a Free Audit</button>
+      <button class="border px-5 py-2 rounded-full">Learn More</button>
+    </div>
+    <div>
+      <p class="text-gray-400 font-normal text-xs">
+        No commitment. Just clarity on where your pipeline is leaking.
+      </p>
+    </div>
+  </div>
+  <div class="">
+    <Graph1 />
+  </div>
+</div>
